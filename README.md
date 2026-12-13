@@ -15,7 +15,7 @@ artifacts and names the exact next command. You never guess where you are.
 | - | ----- | ----- | -------------------- |
 | 1 | Product Discovery | `brainstorming` | `.scratch/<feature>/discovery.md` |
 | 2 | Product Specification | `to-spec` | `.scratch/<feature>/spec.md` |
-| 3 | UI/UX Design | `ux-design` (+ `figcraft-use`) | `.scratch/<feature>/design.md` + `.fig` |
+| 3 | UI/UX Design | `ux-design` (+ `figcraft-use`) | `.scratch/<feature>/design.md` + design file (Figma / `.fig`) |
 | 4 | System Architecture | `architecture` | `.scratch/<feature>/architecture.md` + ADRs |
 | 5 | Technical Planning | `to-tickets` | `.scratch/<feature>/issues/NN-*.md` |
 | 6 | Quality Gate (pre-implementation) | `quality-audit spec` | `docs/quality-audit/` |
@@ -90,6 +90,101 @@ once people install it. Until then, share the install command directly:
 npx skills add ferisetyo1/feri-lifecycle --all
 ```
 
+## Required for stage 3: a design MCP (Figma or FigCraft)
+
+Stage 3 (`/ux-design`) can run on text wireframes alone, but the recommended flow
+authors real frames. That needs **one** design MCP server wired into your agent:
+
+| Path | MCP server | When |
+| ---- | ---------- | ---- |
+| Figma-first (recommended) | `figma` — remote, `https://mcp.figma.com/mcp` | Project design of record lives in Figma |
+| FigCraft-first | `figcraft` — `figcraft-cli mcp` | Design from scratch locally, then import the `.fig` into Figma |
+
+Without one of them, `/ux-design` writes flows, page inventory and ASCII
+wireframes only; `figcraft-use` is skipped and no code stage is blocked.
+
+### Option A — Figma MCP (remote)
+
+Requires a Figma plan that includes MCP access and a client listed in the
+[Figma MCP catalog](https://www.figma.com/mcp-catalog). Recommended: install the
+Figma plugin for your client — it adds the server and Figma's skills in one step.
+
+Manual setup, add an **HTTP/remote** server with URL `https://mcp.figma.com/mcp`,
+then sign in to Figma and click **Allow access**.
+
+```bash
+# Claude Code
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
+# Codex
+codex mcp add figma --url https://mcp.figma.com/mcp
+```
+
+```jsonc
+// OpenCode — ~/.config/opencode/opencode.json
+// (OpenCode 2 nests entries under "mcp.servers"; 1.x puts them under "mcp")
+{
+  "mcp": {
+    "servers": {
+      "figma": { "type": "remote", "url": "https://mcp.figma.com/mcp", "enabled": true }
+    }
+  }
+}
+```
+
+Cursor, VS Code, Gemini CLI and Xcode have per-client guides in the
+[Figma MCP setup article](https://help.figma.com/hc/en-us/articles/32132100833559).
+The **desktop** server (Figma app → Preferences → enable Dev Mode MCP server,
+`http://127.0.0.1:3845/mcp`) also works for reading designs; writing to the
+canvas needs the remote server.
+
+Verify: ask the agent `Use the Figma MCP server's whoami tool.` — it returns the
+connected account.
+
+### Option B — FigCraft MCP (local)
+
+1. Install FigCraft desktop from [figcraft.net](https://figcraft.net); it ships
+   `figcraft-cli`.
+2. Register the server, pointing `--automation-read-root` /
+   `--automation-write-root` at your project so file writes stay inside the repo.
+
+```jsonc
+// OpenCode — ~/.config/opencode/opencode.json
+{
+  "mcp": {
+    "servers": {
+      "figcraft": {
+        "type": "local",
+        "command": [
+          "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
+          "mcp",
+          "--when-closed", "launch",
+          "--automation-read-root", "C:\\Users\\you\\Project",
+          "--automation-write-root", "C:\\Users\\you\\Project"
+        ],
+        "cwd": "C:\\Users\\you\\Project",
+        "pool": true
+      }
+    }
+  }
+}
+```
+
+```jsonc
+// Any other MCP client (Claude Code .mcp.json, Claude Desktop, Cursor)
+{
+  "mcpServers": {
+    "figcraft": { "command": "figcraft-cli", "args": ["mcp"] }
+  }
+}
+```
+
+The headless server needs no open window. Verify: ask for `inspect_document` —
+an empty page tree means the connection works.
+
+Once either server is connected, this repo's `figcraft-use` skill (Option B) or
+the Figma skills (Option A) take over stage 3 authoring.
+
 ## After installing — project setup
 
 Skills are instructions; they still need to know your project's conventions.
@@ -159,7 +254,9 @@ AGENTS.md                 # lifecycle contract to append to a project
 
 Every skill here is self-contained: stages 2, 5, 7, 8 and the PR helper are
 feri-authored, so the suite has **no third-party skill dependency**. The only
-external requirement is the FigCraft MCP for `figcraft-use`, which is optional.
+external requirement is a design MCP for stage 3 authoring — **Figma** or
+**FigCraft**; see [Required for stage 3](#required-for-stage-3-a-design-mcp-figma-or-figcraft).
+Text-wireframe-only designs need neither.
 
 ## Design notes
 
