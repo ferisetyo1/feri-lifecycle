@@ -33,7 +33,7 @@ equivalent). Report which of `lifecycle`, `brainstorming`, `to-spec`,
 and the install command to fix it:
 
 ```bash
-npx skills add <github-owner>/feri-lifecycle --skill '*' -a <agent> -y
+npx skills add ferisetyo1/feri-lifecycle --skill '*' -a <agent> -y
 ```
 
 Do not pretend a missing skill exists; the router degrades gracefully and says so.

@@ -49,5 +49,7 @@ ships:
 
 ## Open questions
 
-- GitHub owner/name to publish under (placeholder `<github-owner>` in README).
-- License choice before making the repo public.
+- ~~GitHub owner/name to publish under~~ — resolved: `ferisetyo1/feri-lifecycle`,
+  public, MIT.
+- Discovery in `npx skills find` depends on install telemetry; nothing else to
+  submit. Share the install command directly in the meantime.

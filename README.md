@@ -33,22 +33,22 @@ each agent's correct directory and links them, so one copy serves every agent.
 
 ```bash
 # Everything, for every agent the CLI can detect
-npx skills add <github-owner>/feri-lifecycle --all
+npx skills add ferisetyo1/feri-lifecycle --all
 
 # Explicit targets (project scope)
-npx skills add <github-owner>/feri-lifecycle --skill '*' \
+npx skills add ferisetyo1/feri-lifecycle --skill '*' \
   -a opencode -a claude-code -a codex -a antigravity -a cursor -a kiro-cli -y
 
 # Global (all projects)
-npx skills add <github-owner>/feri-lifecycle --all -g
+npx skills add ferisetyo1/feri-lifecycle --all -g
 
 # Preview without installing
-npx skills add <github-owner>/feri-lifecycle --list
+npx skills add ferisetyo1/feri-lifecycle --list
 ```
 
-Replace `<github-owner>` with the GitHub account that hosts this repo (e.g.
-`feris/feri-lifecycle`). Any public GitHub repo with `skills/<name>/SKILL.md` is
-a valid source; `npx skills init` scaffolds the same layout.
+Any public GitHub repo with `skills/<name>/SKILL.md` is a valid source; `npx
+skills init` scaffolds the same layout. Fork this repo and swap `ferisetyo1` for
+your own account if you maintain your own copy.
 
 ### Where each agent reads skills
 
@@ -79,6 +79,16 @@ ln -s ../../.agents/skills/* .kiro/skills/
 
 On Windows, use `--copy` with the CLI, or copy the folders — symlinks need
 Developer Mode or admin.
+
+### Discovery on skills.sh
+
+There is no publish step. [`skills.sh`](https://skills.sh) indexes public repos
+from install telemetry, so the skill becomes findable through `npx skills find`
+once people install it. Until then, share the install command directly:
+
+```bash
+npx skills add ferisetyo1/feri-lifecycle --all
+```
 
 ## After installing — project setup
 
