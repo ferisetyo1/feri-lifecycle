@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Lifecycle"
+  short_description: "Configure tracker, triage, domain docs, and AGENTS.md"
+policy:
+  allow_implicit_invocation: false

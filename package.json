@@ -1,0 +1,10 @@
+{
+  "name": "feri-lifecycle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable 9-stage software development lifecycle as cross-agent Agent Skills",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}
