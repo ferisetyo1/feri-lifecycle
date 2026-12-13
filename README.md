@@ -164,5 +164,5 @@ external requirement is the FigCraft MCP for `figcraft-use`, which is optional.
 
 ## License
 
-Add your preferred license before publishing. The skills are original
-instructions; adapt them freely.
+MIT — see [LICENSE](LICENSE). If you publish under a different name, change the
+copyright holder in `LICENSE` and the `license` field in `package.json`.

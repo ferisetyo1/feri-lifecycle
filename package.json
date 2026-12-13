@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Portable 9-stage software development lifecycle as cross-agent Agent Skills",
+  "license": "MIT",
   "scripts": {
     "validate": "node scripts/validate.mjs"
   }
