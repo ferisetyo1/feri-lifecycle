@@ -96,7 +96,7 @@ checks that the stage skills are installed. It is the feri equivalent of
 skill, run one, not both.
 
 The same configuration can be done by hand from the templates under
-[`docs/agents/`](docs/agents/):
+[`skills/setup-lifecycle/references/`](skills/setup-lifecycle/references/):
 
 1. **`AGENTS.md`** — append the lifecycle contract from this repo's
    [`AGENTS.md`](AGENTS.md) to your project root. Every agent (OpenCode, Codex,
@@ -105,6 +105,9 @@ The same configuration can be done by hand from the templates under
    `.scratch/<feature>/`, local markdown).
 3. **`docs/agents/triage-labels.md`** and **`docs/agents/domain.md`** — the five
    triage roles and the glossary/ADR conventions the skills consume.
+
+The bundled `setup-lifecycle` skill writes all three into the target project; the
+templates it starts from live in `skills/setup-lifecycle/references/`.
 
 ### Optional: slash commands
 
@@ -140,7 +143,7 @@ skills/
 ├── release-docs/         # stage 9
 └── pr/                   # stage 9 support
 commands/                 # optional slash wrappers
-docs/agents/              # project convention templates
+docs/discovery.md         # why this repo exists and what was decided
 AGENTS.md                 # lifecycle contract to append to a project
 ```
 

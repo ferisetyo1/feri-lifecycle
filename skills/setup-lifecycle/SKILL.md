@@ -46,7 +46,7 @@ Ask which tracker the project uses:
 - **GitHub / Linear / other** — the project already has a tracker.
 
 Write `docs/agents/issue-tracker.md` describing the chosen one, following the
-conventions in this skill's bundled `docs/agents/issue-tracker.md` template:
+conventions in this skill's bundled `references/issue-tracker.md` template:
 feature directory layout, file names, numbering rule, `Status:` lines, frontier
 definition, and the "publish" / "fetch" operations the skills rely on.
 
@@ -66,10 +66,10 @@ silently overridden. If the project has no glossary or ADRs, say so and let
 
 ### 5. Append the lifecycle contract
 
-Append the `lifecycle-contract` block from this repo's `AGENTS.md` to the
-project root `AGENTS.md` if it is not already there. Use the
-`<!-- lifecycle-contract:start -->` / `<!-- lifecycle-contract:end -->` markers
-so re-runs are idempotent.
+Append the `lifecycle-contract` block from this skill's
+`references/agents-contract.md` to the project root `AGENTS.md` if it is not
+already there. Use the `<!-- lifecycle-contract:start -->` /
+`<!-- lifecycle-contract:end -->` markers so re-runs are idempotent.
 
 ### 6. Optional: slash commands
 
