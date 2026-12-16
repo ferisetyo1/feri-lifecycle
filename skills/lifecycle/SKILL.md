@@ -20,6 +20,7 @@ SKILL.md** — the summaries here are orientation only.
 
 | # | Stage | Skill(s) | Command | Proven by (artifact) |
 | - | ----- | -------- | ------- | -------------------- |
+| 0 | Project Skeleton | `new-project` (+ `setup-lifecycle`) | `/new-project` | a project that builds (starter pack or existing repo) |
 | 1 | Product Discovery | `brainstorming` | `/brainstorming` | `.scratch/<feature>/discovery.md` |
 | 2 | Product Specification | `to-spec` | `/to-spec` | `.scratch/<feature>/spec.md` |
 | 3 | UI/UX Design | `ux-design` (+ `figcraft-use`) | `/ux-design` | `.scratch/<feature>/design.md` + design file |
@@ -39,12 +40,16 @@ finished until every Critical/High finding is either fixed and re-verified, or
 triaged (`ready-for-human`/`wontfix`) by a human.
 
 First install on a new repo: run `/setup-lifecycle` once to create
-`docs/agents/*` and the `AGENTS.md` contract.
+`docs/agents/*` and the `AGENTS.md` contract. Stage 0 is optional and only for a
+repo with no code yet: `/new-project` scaffolds from a starter pack (it asks which
+one), then `/setup-lifecycle` wires the conventions into that fresh skeleton.
 
 ## Stage detection
 
 Derive the current stage from artifacts, in this order (first hit wins):
 
+0. **No code yet** — no `package.json`, no `src/`, and no feature directory →
+   stage 0: recommend `/new-project`, which asks which starter pack to use.
 1. **Feature directory**: locate the tracker (per `docs/agents/issue-tracker.md`;
    default `.scratch/<feature-slug>/`). If the user named a feature, use it;
    else pick the most recently modified one and say which you picked.

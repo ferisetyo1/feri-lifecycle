@@ -23,14 +23,20 @@ replaces it.
 
 ## Process
 
+### 0. If the repository has no code yet
+
+No `package.json` and no `src/`: offer `/new-project` first — it asks which
+starter pack (template) to use, scaffolds it, and reports back here. Do not
+scaffold application code from this skill.
+
 ### 1. Verify the skills are present
 
 Look for the stage skills in the agent's skill directory (`.agents/skills/`,
 `.claude/skills/`, `.kiro/skills/`, `.opencode/skills/`, or the global
-equivalent). Report which of `lifecycle`, `brainstorming`, `to-spec`,
-`ux-design`, `architecture`, `to-tickets`, `quality-audit`, `implement`, `tdd`,
-`code-review`, `ui-review`, `accessibility-review`, `release-docs` are missing,
-and the install command to fix it:
+equivalent). Report which of `new-project`, `lifecycle`, `brainstorming`,
+`to-spec`, `ux-design`, `architecture`, `to-tickets`, `quality-audit`,
+`implement`, `tdd`, `code-review`, `ui-review`, `accessibility-review`,
+`release-docs` are missing, and the install command to fix it:
 
 ```bash
 npx skills add ferisetyo1/feri-lifecycle --skill '*' -a <agent> -y
@@ -86,7 +92,8 @@ project already has features.
 ## Boundaries
 
 - Only create or update `docs/agents/*` and the marked `AGENTS.md` block. Never
-  touch application code, tests, or CI.
+  touch application code, tests, or CI. Scaffolding a new app is `/new-project`'s
+  job, not this skill's.
 - Never overwrite an existing `docs/agents/*` file silently — read it and update
   in place, preserving project-specific decisions.
 - This skill configures conventions; it does not run a lifecycle stage.

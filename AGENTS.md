@@ -5,6 +5,8 @@ This repository follows a **nine-stage lifecycle**. Every product, design, and
 engineering change moves through it in order. Do not skip stages and do not
 write implementation code before the earlier stage artifacts exist.
 
+0. `/new-project` → a project that builds (starter pack; asks which template) —
+   only for a repo with no code yet
 1. `/brainstorming` → `.scratch/<feature>/discovery.md`
 2. `/to-spec` → `.scratch/<feature>/spec.md`
 3. `/ux-design` → `.scratch/<feature>/design.md` (+ design file)
@@ -31,6 +33,8 @@ execute a stage.
 - **Agents without a stage skill** say so and offer the closest available
   alternative; they never fake a stage.
 - **Bug-fix-only work** skips stages 1–4: diagnose, then `/implement`.
+- **Starters are not specs.** A starter pack from `/new-project` carries layout
+  and components with dummy data. Features still come from stages 1–2.
 
 Tracker conventions live in `docs/agents/issue-tracker.md`; triage roles in
 `docs/agents/triage-labels.md`; glossary/ADR rules in `docs/agents/domain.md`.

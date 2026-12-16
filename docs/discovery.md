@@ -47,6 +47,21 @@ ships:
 - A fresh repo can go discovery → release using only this repo, with `docs/agents/*`
   created by `setup-lifecycle`.
 
+## Decisions after v1.0
+
+**2026-12-16 — starter packs (stage 0).** A new repo no longer starts from a bare
+`create-next-app`: `/new-project` offers template packs and copies one into an
+empty directory. The first pack, `nextjs-toko-pintar`, is the `toko-pintar` UI
+shell with dummy data — tokens, 28 UI primitives, admin shell, two-panel login,
+four sample pages, optional Neon bootstrap, promo flyer. Business logic is
+deliberately absent.
+
+| Option | Why rejected |
+| ------ | ------------ |
+| A `starter` branch in `toko-pintar`, pulled with `degit` | The pack could drift with the app branch; a broken `toko-pintar` build would break every new project. |
+| Full app copy (produk/kas/kasbon/stok) | A starter that becomes a spec; the lifecycle wants features to come from stage 1–2. |
+| Fold the choice into `setup-lifecycle` | That skill configures conventions and is explicitly barred from touching application code; scaffolding belongs in its own skill. |
+
 ## Open questions
 
 - ~~GitHub owner/name to publish under~~ — resolved: `ferisetyo1/feri-lifecycle`,

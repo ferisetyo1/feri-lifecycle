@@ -13,6 +13,7 @@ artifacts and names the exact next command. You never guess where you are.
 
 | # | Stage | Skill | Artifact it produces |
 | - | ----- | ----- | -------------------- |
+| 0 | Project Skeleton (new repos only) | `new-project` (+ `setup-lifecycle`) | a project that builds, from a starter pack |
 | 1 | Product Discovery | `brainstorming` | `.scratch/<feature>/discovery.md` |
 | 2 | Product Specification | `to-spec` | `.scratch/<feature>/spec.md` |
 | 3 | UI/UX Design | `ux-design` (+ `figcraft-use`) | `.scratch/<feature>/design.md` + design file (Figma / `.fig`) |
@@ -25,6 +26,10 @@ artifacts and names the exact next command. You never guess where you are.
 
 Every stage is its own skill; the router only recommends, it never runs a stage.
 Quality gates (stages 6 and 8) are never silently skipped.
+
+Stage 0 is optional and only for a repository with no code yet: `/new-project`
+asks which starter pack to scaffold, then `/setup-lifecycle` wires the
+conventions into the fresh skeleton. Existing repos start at stage 1.
 
 ## Install
 
@@ -227,10 +232,34 @@ cp commands/*.md .claude/commands/     # Claude Code
 Codex invokes a skill with `$skill-name` or `/skills`; Antigravity with `/`;
 Kiro with `/`. No command files are needed there.
 
+## Starter packs (new projects only)
+
+For a repository with no code, `/new-project` asks which template to use:
+
+```text
+/new-project
+```
+
+It lists the packs installed under `skills/new-project/templates/`, copies the
+chosen one into an empty directory, renames the package and brand strings,
+installs, and runs `npm run build` plus a dev smoke test. Then it hands off to
+`/setup-lifecycle`.
+
+| Pack | Stack | Included |
+| ---- | ----- | -------- |
+| `nextjs-toko-pintar` | Next.js 16 · React 19 · TypeScript · Tailwind 4 · Neon (optional) | Admin shell (collapsible sidebar, mobile drawer, top bar, skip link), 28 UI primitives, two-panel login, dashboard / produk / laporan / pengaturan pages with dummy data, `db/setup.mjs`, promo flyer |
+| *(blank)* | any | Nothing. Pick it when no pack matches, so you are never pushed into a stack you did not choose. |
+
+Dummy data is deliberate: a starter proves layout, tokens and conventions, never
+features — those still come from stages 1–2. Add a pack by dropping a folder with
+a `README.md` under `skills/new-project/templates/`; the folder name is the pack
+name, and there is no registry file to update.
+
 ## What is inside
 
 ```
 skills/
+├── new-project/          # stage 0: scaffold from a starter pack (templates/)
 ├── setup-lifecycle/      # one-time project setup (tracker, triage, domain, AGENTS.md)
 ├── lifecycle/            # router: detect stage, recommend next command
 ├── brainstorming/        # stage 1
