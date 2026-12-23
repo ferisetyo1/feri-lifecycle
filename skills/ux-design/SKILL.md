@@ -28,6 +28,10 @@ stories as its own or adds new ones; it references them.
   before proposing anything new.
 - Existing design doc for the feature (`.scratch/<feature-slug>/design.md`), if a
   previous run wrote one — update in place.
+- Design file conventions: look for the project's canonical design URL/file in
+  `docs/agents/domain.md`, `AGENTS.md`, and `docs/design/`. If the repo has no
+  canonical design file URL, do not silently treat prose as final design — record
+  an explicit interim design note plus the owner follow-up.
 - ADRs touching UI decisions (routing, state management, theming).
 
 ## Process
@@ -65,6 +69,11 @@ bundled `figcraft-use` skill drives FigCraft and exports a `.fig`; projects usin
 Figma directly skip that skill and use their normal flow. Record the design file
 path and frame links in the design doc.
 
+If the repo has no canonical Figma/design file URL, `design.md` is an **interim
+design record** until one exists. State that explicitly at the top of
+`design.md`, record the owner follow-up, and let `/lifecycle` flag it as open —
+never present an interim `design.md` as the final design of record.
+
 ### 5. Design-system alignment
 
 Map the design onto existing tokens/components. If the repo has no design
@@ -82,9 +91,13 @@ against it at stage 8.
 ### 7. Write the design doc
 
 Save as `.scratch/<feature-slug>/design.md` (update in place on re-run): flows,
-page inventory, wireframes, design-file path, design-system notes, a11y
-requirements, and **Open questions** for anything the user must decide. Never
-invent requirements — open questions exist for what the spec does not settle.
+page inventory, wireframes, design-file path (or explicit interim record +
+owner follow-up when no canonical design file exists), design-system notes,
+a11y requirements, a **UI verification checklist** for stage 8 (desktop + mobile
+390 px viewport, no horizontal overflow, modals fit and scroll in viewport,
+keyboard/Esc/close/focus behavior, labels/roles/contrast and no color-only
+cues), and **Open questions** for anything the user must decide. Never invent
+requirements — open questions exist for what the spec does not settle.
 
 ### 8. Hand off
 
@@ -98,3 +111,5 @@ Status check any time: `/lifecycle`.
 - No competing spec: reference user stories by number instead of rewriting them.
 - Design decisions the user must make (naming, layout preference, branding) are
   asked, not assumed.
+- No canonical design URL means an explicit interim design record + owner
+  follow-up, never a silent claim that `design.md` is the final design file.
